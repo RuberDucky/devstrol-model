@@ -1,0 +1,25 @@
+# Devstral-2 Local Deployment
+# Requirements file for pip installation
+
+# Core dependencies
+torch==2.4.0
+transformers==4.42.0
+vllm==0.6.6
+
+# API server
+fastapi==0.115.0
+uvicorn==0.31.0
+
+# Client library
+openai==1.52.0
+
+# Utilities
+python-dotenv==1.0.0
+huggingface-hub==0.24.0
+
+# Optional: Performance monitoring
+tensorboard==2.18.0
+
+# Optional: Development
+ipython==8.24.0
+ipdb==0.14.1

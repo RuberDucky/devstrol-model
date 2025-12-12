@@ -1,0 +1,60 @@
+# Configuration file for Devstral-2 deployment
+
+[server]
+# Server host and port
+host = 0.0.0.0
+port = 8000
+
+[model]
+# Model identifier
+model_name = mistralai/Devstral-2-123B-Instruct-2512
+
+# Maximum context length (256k is the model's max)
+max_model_len = 16384
+
+# Data type: auto, float16, bfloat16, float32
+dtype = auto
+
+# Quantization method: fp8, awq, gptq, none
+quantization = fp8
+
+[performance]
+# GPU memory utilization (0.0-1.0)
+# Higher = more GPU memory used = potentially faster but more OOM risk
+gpu_memory_utilization = 0.9
+
+# Number of GPUs for tensor parallelism
+# Set to number of GPUs you want to use
+tensor_parallel_size = 1
+
+# Enable eager execution (disable PagedAttention)
+# Use for debugging, generally keep as false
+enforce_eager = false
+
+[generation]
+# Default temperature for generation
+default_temperature = 0.7
+
+# Default max tokens per request
+default_max_tokens = 512
+
+# Default top_p for nucleus sampling
+default_top_p = 0.95
+
+# Default top_k for top-k sampling
+default_top_k = 40
+
+[logging]
+# Log level: DEBUG, INFO, WARNING, ERROR, CRITICAL
+log_level = INFO
+
+# Log file path (empty = log to stdout only)
+log_file = devstral.log
+
+[huggingface]
+# Set your HF token if model requires authentication
+# Leave empty if not needed
+hf_token =
+
+# Trust remote code from HF
+trust_remote_code = true
